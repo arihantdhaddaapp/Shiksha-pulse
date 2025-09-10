@@ -37,21 +37,23 @@ interface PostSessionDialogProps {
 }
 
 const subjects = ["Mathematics", "Physics", "History", "Literature", "Computer Science"];
+const moodOptions = ['😊', '😐', '😟', '😢', '😴', '🤩'];
 
 export function PostSessionDialog({ open, onOpenChange, onClose, sessionData }: PostSessionDialogProps) {
   const [focusRating, setFocusRating] = useState(0);
   const [learningNote, setLearningNote] = useState('');
   const [subject, setSubject] = useState('');
+  const [userMood, setUserMood] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { addSession } = useApp();
   const router = useRouter();
   const { toast } = useToast();
 
   const handleSubmit = async () => {
-    if (focusRating === 0 || !subject) {
+    if (focusRating === 0 || !subject || !userMood) {
       toast({
         title: "Incomplete Form",
-        description: "Please select a subject and rate your focus.",
+        description: "Please select a subject, rate your focus, and choose your mood.",
         variant: "destructive",
       });
       return;
@@ -63,6 +65,7 @@ export function PostSessionDialog({ open, onOpenChange, onClose, sessionData }: 
         focusRating,
         learningNote,
         subject,
+        userMood,
       });
 
       toast({
@@ -135,6 +138,23 @@ export function PostSessionDialog({ open, onOpenChange, onClose, sessionData }: 
               maxLength={100}
             />
           </div>
+          <div className="grid gap-2">
+              <Label>How do you feel?</Label>
+              <div className="flex justify-between gap-2">
+                {moodOptions.map((mood) => (
+                  <button
+                    key={mood}
+                    onClick={() => setUserMood(mood)}
+                    className={cn(
+                      'text-3xl p-2 rounded-full transition-all',
+                      userMood === mood ? 'bg-primary/20 scale-110' : 'hover:bg-accent/50'
+                    )}
+                  >
+                    {mood}
+                  </button>
+                ))}
+              </div>
+            </div>
         </div>
         <DialogFooter>
           <Button onClick={handleSubmit} disabled={isSubmitting}>

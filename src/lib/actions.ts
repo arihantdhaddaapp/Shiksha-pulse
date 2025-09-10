@@ -14,6 +14,7 @@ const sessionInputSchema = z.object({
   })),
   focusRating: z.number().min(1).max(5),
   learningNote: z.string().optional(),
+  userMood: z.string().optional(),
 });
 
 export async function processSession(input: z.infer<typeof sessionInputSchema>) {

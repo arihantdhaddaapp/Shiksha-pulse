@@ -8,6 +8,7 @@ import { useApp } from '@/hooks/use-app';
 import { Award, BookOpen } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { MoodTrends } from '@/components/dashboard/mood-trends';
 
 export default function DashboardPage() {
   const { achievements } = useApp();
@@ -23,6 +24,7 @@ export default function DashboardPage() {
         </div>
         <div className="space-y-6">
             <StreakCard />
+            <MoodTrends />
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-base font-medium">Achievements</CardTitle>

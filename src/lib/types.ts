@@ -19,6 +19,7 @@ export interface Session {
   learningNote?: string;
   mood?: string;
   motivationalMessage?: string;
+  userMood?: string;
 }
 
 export type Streak = {
