@@ -1,0 +1,83 @@
+"use client";
+
+import { useState, useEffect, useCallback } from 'react';
+import { Play, Pause, StopCircle, Check } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { PostSessionDialog } from './post-session-dialog';
+import type { Session } from '@/lib/types';
+import { useTimer } from '@/hooks/use-timer';
+
+export function Timer() {
+  const {
+    time,
+    isActive,
+    isPaused,
+    handleStart,
+    handlePause,
+    handleResume,
+    handleEnd
+  } = useTimer();
+  const [showDialog, setShowDialog] = useState(false);
+  const [sessionData, setSessionData] = useState<Omit<Session, 'id' | 'displayTime' | 'totalMinutes'> | null>(null);
+
+  const onEnd = () => {
+    const data = handleEnd();
+    if(data) {
+        setSessionData(data);
+        setShowDialog(true);
+    }
+  };
+
+  const formatTime = (totalSeconds: number) => {
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+  };
+
+  const handleDialogClose = () => {
+    setShowDialog(false);
+    setSessionData(null);
+  }
+
+  return (
+    <>
+      <Card className="w-full max-w-md shadow-2xl">
+        <CardContent className="p-8 flex flex-col items-center justify-center gap-8">
+          <div className="text-center">
+            <p className="text-lg text-muted-foreground">Study Session</p>
+            <div className="font-bold text-7xl md:text-8xl tabular-nums tracking-tighter text-primary">
+              {formatTime(time)}
+            </div>
+          </div>
+          <div className="flex w-full justify-center gap-4">
+            {!isActive ? (
+              <Button size="lg" className="w-48" onClick={handleStart}>
+                <Play className="mr-2 h-5 w-5" /> Start
+              </Button>
+            ) : (
+              <>
+                <Button size="lg" variant="outline" className="w-32" onClick={isPaused ? handleResume : handlePause}>
+                  {isPaused ? <Play className="mr-2 h-5 w-5" /> : <Pause className="mr-2 h-5 w-5" />}
+                  {isPaused ? 'Resume' : 'Pause'}
+                </Button>
+                <Button size="lg" variant="destructive" className="w-32" onClick={onEnd}>
+                  <StopCircle className="mr-2 h-5 w-5" /> End
+                </Button>
+              </>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+      {sessionData && (
+        <PostSessionDialog
+            open={showDialog}
+            onOpenChange={setShowDialog}
+            onClose={handleDialogClose}
+            sessionData={sessionData}
+        />
+      )}
+    </>
+  );
+}
