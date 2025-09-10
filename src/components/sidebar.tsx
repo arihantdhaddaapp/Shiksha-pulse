@@ -49,7 +49,6 @@ export function Sidebar() {
                 </Avatar>
                 <div className="flex flex-col">
                     <span className="font-semibold">{user.name}</span>
-                    <span className="text-xs text-muted-foreground">Guest Mode</span>
                 </div>
             </>
            )}

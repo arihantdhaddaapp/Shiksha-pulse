@@ -8,8 +8,8 @@ import { processSession as processSessionAction } from '@/lib/actions';
 
 const GUEST_USER: User = {
   id: 'guest',
-  name: 'Guest User',
-  avatar: `https://i.pravatar.cc/150?u=guest`,
+  name: 'Alex Ray',
+  avatar: `https://i.pravatar.cc/150?u=a042581f4e29026704d`,
   dailyGoalMinutes: 60,
 };
 
