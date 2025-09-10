@@ -3,6 +3,7 @@ import { Menu } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { MobileSidebar } from '@/components/mobile-sidebar';
+import { UserSetup } from '@/components/user-setup';
 
 export default function AppLayout({
   children,
@@ -11,6 +12,7 @@ export default function AppLayout({
 }) {
   return (
     <div className="flex min-h-screen w-full">
+      <UserSetup />
       <Sidebar />
       <div className="flex flex-col w-full md:pl-64">
         <header className="md:hidden sticky top-0 flex h-16 items-center gap-4 border-b bg-background px-4 z-10">

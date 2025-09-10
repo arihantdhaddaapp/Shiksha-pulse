@@ -1,20 +1,14 @@
 "use client";
 
-import React, { createContext, useState, useMemo, useCallback } from 'react';
+import React, { createContext, useState, useMemo, useCallback, useEffect } from 'react';
 import type { User, Session, Achievement, Streak } from '@/lib/types';
 import { ACHIEVEMENTS_DATA, STREAKS_DATA } from '@/lib/data';
 import { isSameDay, subDays, differenceInCalendarDays, startOfDay } from 'date-fns';
 import { processSession as processSessionAction } from '@/lib/actions';
 
-const GUEST_USER: User = {
-  id: 'guest',
-  name: 'Alex Ray',
-  avatar: `https://i.pravatar.cc/150?u=a042581f4e29026704d`,
-  dailyGoalMinutes: 60,
-};
-
 export interface AppContextType {
   user: User | null;
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;
   sessions: Session[];
   achievements: Achievement[];
   currentStreak: { streak: Streak; days: number };
@@ -31,9 +25,24 @@ export interface AppContextType {
 export const AppContext = createContext<AppContextType | null>(null);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [user] = useState<User>(GUEST_USER);
+  const [user, setUser] = useState<User | null>(null);
   const [sessions, setSessions] = useState<Session[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const storedSessions = localStorage.getItem('shiksha-pulse-sessions');
+    if (storedSessions) {
+      setSessions(JSON.parse(storedSessions));
+    }
+    setIsLoading(false);
+  }, []);
+  
+  useEffect(() => {
+    if(!isLoading) {
+        localStorage.setItem('shiksha-pulse-sessions', JSON.stringify(sessions));
+    }
+  }, [sessions, isLoading]);
+
 
   const addSession = useCallback(async (sessionData: Omit<Session, 'id' | 'displayTime' | 'totalMinutes'>) => {
     setIsLoading(true);
@@ -91,7 +100,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             break;
           }
         }
-        if(!isStudiedToday) streakDays--; // If they studied yesterday but not today, the streak is for yesterday.
+        if(!isStudiedToday) streakDays--;
       }
     }
     
@@ -125,6 +134,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const value: AppContextType = {
     user,
+    setUser,
     sessions,
     achievements,
     currentStreak,
