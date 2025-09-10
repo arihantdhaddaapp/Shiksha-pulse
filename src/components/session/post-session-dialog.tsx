@@ -17,13 +17,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useApp } from '@/hooks/use-app';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
+import { Input } from '@/components/ui/input';
 
 interface PostSessionDialogProps {
   open: boolean;
@@ -36,8 +30,13 @@ interface PostSessionDialogProps {
   };
 }
 
-const subjects = ["Mathematics", "Physics", "History", "Literature", "Computer Science"];
-const moodOptions = ['😊', '😐', '😟', '😢', '😴', '🤩'];
+const moodOptions = [
+  { emoji: '😊', label: 'Happy' },
+  { emoji: '😐', label: 'Neutral' },
+  { emoji: '😟', label: 'Anxious' },
+  { emoji: '😢', label: 'Sad' },
+  { emoji: '😴', label: 'Tired' },
+];
 
 export function PostSessionDialog({ open, onOpenChange, onClose, sessionData }: PostSessionDialogProps) {
   const [focusRating, setFocusRating] = useState(0);
@@ -53,7 +52,7 @@ export function PostSessionDialog({ open, onOpenChange, onClose, sessionData }: 
     if (focusRating === 0 || !subject || !userMood) {
       toast({
         title: "Incomplete Form",
-        description: "Please select a subject, rate your focus, and choose your mood.",
+        description: "Please enter a subject, rate your focus, and choose your mood.",
         variant: "destructive",
       });
       return;
@@ -102,15 +101,13 @@ export function PostSessionDialog({ open, onOpenChange, onClose, sessionData }: 
         </DialogHeader>
         <div className="grid gap-6 py-4">
           <div className="grid gap-2">
-            <Label htmlFor="subject">Subject</Label>
-            <Select onValueChange={setSubject} value={subject}>
-                <SelectTrigger>
-                    <SelectValue placeholder="Select a subject" />
-                </SelectTrigger>
-                <SelectContent>
-                    {subjects.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}
-                </SelectContent>
-            </Select>
+            <Label htmlFor="subject">What subject did you study?</Label>
+            <Input 
+              id="subject"
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
+              placeholder="e.g., Quantum Physics"
+            />
           </div>
           <div className="grid gap-2">
             <Label>How focused were you?</Label>
@@ -129,28 +126,29 @@ export function PostSessionDialog({ open, onOpenChange, onClose, sessionData }: 
             </div>
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="learning-note">One thing you learned (optional)</Label>
+            <Label htmlFor="learning-note">What's on your mind? (optional)</Label>
             <Textarea
               id="learning-note"
               value={learningNote}
               onChange={(e) => setLearningNote(e.target.value)}
-              placeholder="e.g., The basics of differentiation..."
-              maxLength={100}
+              placeholder="e.g., One thing I learned was... or I felt..."
+              rows={4}
             />
           </div>
           <div className="grid gap-2">
               <Label>How do you feel?</Label>
-              <div className="flex justify-between gap-2">
-                {moodOptions.map((mood) => (
+              <div className="flex justify-between gap-1">
+                {moodOptions.map(({emoji, label}) => (
                   <button
-                    key={mood}
-                    onClick={() => setUserMood(mood)}
+                    key={emoji}
+                    onClick={() => setUserMood(emoji)}
                     className={cn(
-                      'text-3xl p-2 rounded-full transition-all',
-                      userMood === mood ? 'bg-primary/20 scale-110' : 'hover:bg-accent/50'
+                      'flex flex-col items-center gap-1 p-2 rounded-lg transition-all w-1/5',
+                      userMood === emoji ? 'bg-primary/20 scale-105' : 'hover:bg-accent/50'
                     )}
                   >
-                    {mood}
+                    <span className="text-3xl">{emoji}</span>
+                    <span className="text-xs text-muted-foreground">{label}</span>
                   </button>
                 ))}
               </div>

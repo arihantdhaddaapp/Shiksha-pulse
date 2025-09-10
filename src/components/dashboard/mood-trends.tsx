@@ -7,10 +7,9 @@ import { Smile } from "lucide-react";
 const moodEmojis: {[key: string]: string} = {
   '😊': 'Happy',
   '😐': 'Neutral',
-  '😟': 'Worried',
+  '😟': 'Anxious',
   '😢': 'Sad',
   '😴': 'Tired',
-  '🤩': 'Excited',
 };
 
 export function MoodTrends() {
