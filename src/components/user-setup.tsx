@@ -13,9 +13,11 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useApp } from '@/hooks/use-app';
 import { Loader2 } from 'lucide-react';
+import { useLanguage } from '@/hooks/use-language';
 
 export function UserSetup() {
   const { user, setUser, isLoading } = useApp();
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState('');
 
@@ -60,16 +62,16 @@ export function UserSetup() {
     <Dialog open={isOpen}>
       <DialogContent className="sm:max-w-md" onInteractOutside={(e) => e.preventDefault()}>
         <DialogHeader>
-          <DialogTitle>Welcome to Shiksha Pulse!</DialogTitle>
+          <DialogTitle>{t('welcome_title')}</DialogTitle>
           <DialogDescription>
-            Let's get started by setting up your profile. What should we call you?
+            {t('welcome_desc')}
           </DialogDescription>
         </DialogHeader>
         <div className="flex items-center space-x-2">
           <div className="grid flex-1 gap-2">
             <Input
               id="name"
-              placeholder="Enter your name"
+              placeholder={t('name_placeholder')}
               value={name}
               onChange={(e) => setName(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSave()}
@@ -78,7 +80,7 @@ export function UserSetup() {
         </div>
         <DialogFooter className="sm:justify-start">
           <Button type="button" onClick={handleSave} disabled={!name.trim()}>
-            Save
+            {t('save')}
           </Button>
         </DialogFooter>
       </DialogContent>

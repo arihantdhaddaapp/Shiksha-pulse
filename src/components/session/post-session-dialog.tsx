@@ -18,6 +18,7 @@ import { useApp } from '@/hooks/use-app';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { Input } from '@/components/ui/input';
+import { useLanguage } from '@/hooks/use-language';
 
 interface PostSessionDialogProps {
   open: boolean;
@@ -30,15 +31,8 @@ interface PostSessionDialogProps {
   };
 }
 
-const moodOptions = [
-  { emoji: '😊', label: 'Happy' },
-  { emoji: '😐', label: 'Neutral' },
-  { emoji: '😟', label: 'Anxious' },
-  { emoji: '😢', label: 'Sad' },
-  { emoji: '😴', label: 'Tired' },
-];
-
 export function PostSessionDialog({ open, onOpenChange, onClose, sessionData }: PostSessionDialogProps) {
+  const { t } = useLanguage();
   const [focusRating, setFocusRating] = useState(0);
   const [learningNote, setLearningNote] = useState('');
   const [subject, setSubject] = useState('');
@@ -48,11 +42,19 @@ export function PostSessionDialog({ open, onOpenChange, onClose, sessionData }: 
   const router = useRouter();
   const { toast } = useToast();
 
+  const moodOptions = [
+    { emoji: '😊', label: t('happy') },
+    { emoji: '😐', label: t('neutral') },
+    { emoji: '😟', label: t('anxious') },
+    { emoji: '😢', label: t('sad') },
+    { emoji: '😴', label: t('tired') },
+  ];
+
   const handleSubmit = async () => {
     if (focusRating === 0 || !subject || !userMood) {
       toast({
-        title: "Incomplete Form",
-        description: "Please enter a subject, rate your focus, and choose your mood.",
+        title: t('incomplete_form_title'),
+        description: t('incomplete_form_desc'),
         variant: "destructive",
       });
       return;
@@ -68,16 +70,16 @@ export function PostSessionDialog({ open, onOpenChange, onClose, sessionData }: 
       });
 
       toast({
-        title: "Session Saved!",
-        description: `${newSession.displayTime} of ${newSession.subject} logged. ${newSession.motivationalMessage}`,
+        title: t('session_saved_title'),
+        description: t('session_saved_desc', { displayTime: newSession.displayTime, subject: newSession.subject, message: newSession.motivationalMessage || '' }),
       });
 
       onClose();
       router.push('/dashboard');
     } catch (error) {
       toast({
-        title: "Error",
-        description: "Could not save session. Please try again.",
+        title: t('error_title'),
+        description: t('error_desc'),
         variant: "destructive",
       });
     } finally {
@@ -96,21 +98,21 @@ export function PostSessionDialog({ open, onOpenChange, onClose, sessionData }: 
     <Dialog open={open} onOpenChange={handleDialogClose}>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>Great work!</DialogTitle>
-          <DialogDescription>Log your session to track your progress.</DialogDescription>
+          <DialogTitle>{t('great_work')}</DialogTitle>
+          <DialogDescription>{t('log_your_session')}</DialogDescription>
         </DialogHeader>
         <div className="grid gap-6 py-4">
           <div className="grid gap-2">
-            <Label htmlFor="subject">What subject did you study?</Label>
+            <Label htmlFor="subject">{t('what_subject_did_you_study')}</Label>
             <Input 
               id="subject"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              placeholder="e.g., Quantum Physics"
+              placeholder={t('subject_placeholder')}
             />
           </div>
           <div className="grid gap-2">
-            <Label>How focused were you?</Label>
+            <Label>{t('how_focused_were_you')}</Label>
             <div className="flex gap-2">
               {[1, 2, 3, 4, 5].map((star) => (
                 <Star
@@ -126,17 +128,17 @@ export function PostSessionDialog({ open, onOpenChange, onClose, sessionData }: 
             </div>
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="learning-note">What did you learn this session? (optional)</Label>
+            <Label htmlFor="learning-note">{t('what_did_you_learn')}</Label>
             <Textarea
               id="learning-note"
               value={learningNote}
               onChange={(e) => setLearningNote(e.target.value)}
-              placeholder="e.g., I learned about the superposition principle..."
+              placeholder={t('learning_note_placeholder')}
               rows={4}
             />
           </div>
           <div className="grid gap-2">
-              <Label>How do you feel?</Label>
+              <Label>{t('how_do_you_feel')}</Label>
               <div className="flex justify-between gap-1">
                 {moodOptions.map(({emoji, label}) => (
                   <button
@@ -157,7 +159,7 @@ export function PostSessionDialog({ open, onOpenChange, onClose, sessionData }: 
         <DialogFooter>
           <Button onClick={handleSubmit} disabled={isSubmitting}>
             {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Save Session
+            {t('save_session')}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -1,14 +1,16 @@
 "use client";
 
-import { useState, useEffect, useCallback } from 'react';
-import { Play, Pause, StopCircle, Check } from 'lucide-react';
+import { useState } from 'react';
+import { Play, Pause, StopCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { PostSessionDialog } from './post-session-dialog';
 import type { Session } from '@/lib/types';
 import { useTimer } from '@/hooks/use-timer';
+import { useLanguage } from '@/hooks/use-language';
 
 export function Timer() {
+  const { t } = useLanguage();
   const {
     time,
     isActive,
@@ -46,7 +48,7 @@ export function Timer() {
       <Card className="w-full max-w-md shadow-2xl">
         <CardContent className="p-8 flex flex-col items-center justify-center gap-8">
           <div className="text-center">
-            <p className="text-lg text-muted-foreground">Study Session</p>
+            <p className="text-lg text-muted-foreground">{t('study_session')}</p>
             <div className="font-bold text-7xl md:text-8xl tabular-nums tracking-tighter text-primary">
               {formatTime(time)}
             </div>
@@ -54,16 +56,16 @@ export function Timer() {
           <div className="flex w-full justify-center gap-4">
             {!isActive ? (
               <Button size="lg" className="w-48" onClick={handleStart}>
-                <Play className="mr-2 h-5 w-5" /> Start
+                <Play className="mr-2 h-5 w-5" /> {t('start')}
               </Button>
             ) : (
               <>
                 <Button size="lg" variant="outline" className="w-32" onClick={isPaused ? handleResume : handlePause}>
                   {isPaused ? <Play className="mr-2 h-5 w-5" /> : <Pause className="mr-2 h-5 w-5" />}
-                  {isPaused ? 'Resume' : 'Pause'}
+                  {isPaused ? t('resume') : t('pause')}
                 </Button>
                 <Button size="lg" variant="destructive" className="w-32" onClick={onEnd}>
-                  <StopCircle className="mr-2 h-5 w-5" /> End
+                  <StopCircle className="mr-2 h-5 w-5" /> {t('end')}
                 </Button>
               </>
             )}

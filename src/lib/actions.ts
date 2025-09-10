@@ -36,13 +36,13 @@ export async function processSession(input: z.infer<typeof sessionInputSchema>) 
 
   const netDurationMs = grossDurationMs - totalPauseMs;
   const totalMinutes = Math.max(0, Math.round(netDurationMs / 60000));
-  const displayTime = formatDisplayTime(totalMinutes);
-
+  
   const moodResult = await detectMoodAndMotivate({ focusRating });
 
+  // displayTime is now handled client-side with translation
   return {
     totalMinutes,
-    displayTime,
+    displayTime: '', // This will be calculated on the client
     mood: moodResult.mood,
     motivationalMessage: moodResult.message,
   };

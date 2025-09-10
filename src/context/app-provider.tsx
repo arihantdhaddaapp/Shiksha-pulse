@@ -5,6 +5,8 @@ import type { User, Session, Achievement, Streak } from '@/lib/types';
 import { ACHIEVEMENTS_DATA, STREAKS_DATA } from '@/lib/data';
 import { isSameDay, subDays, differenceInCalendarDays, startOfDay } from 'date-fns';
 import { processSession as processSessionAction } from '@/lib/actions';
+import { formatDisplayTime } from '@/lib/utils';
+import { useLanguage } from '@/hooks/use-language';
 
 export interface AppContextType {
   user: User | null;
@@ -28,6 +30,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [sessions, setSessions] = useState<Session[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const storedSessions = localStorage.getItem('shiksha-pulse-sessions');
@@ -51,6 +54,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const newSession: Session = {
         ...sessionData,
         ...processedSession,
+        displayTime: formatDisplayTime(processedSession.totalMinutes, t),
         id: new Date().toISOString(),
       };
       setSessions(prev => [...prev, newSession].sort((a,b) => b.startTime - a.startTime));
@@ -58,7 +62,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [t]);
 
   const { currentStreak, stats, achievements } = useMemo(() => {
     const today = new Date();
@@ -82,7 +86,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }, {});
     const favoriteSubject = Object.keys(subjectCounts).length > 0
       ? Object.entries(subjectCounts).sort((a, b) => b[1] - a[1])[0][0]
-      : 'None';
+      : t('none');
 
     const uniqueStudyDays = [...new Set(sessions.map(s => startOfDay(s.startTime).getTime()))].sort((a, b) => b - a);
     let streakDays = 0;
@@ -129,7 +133,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       stats: { todayMinutes, weeklyMinutes, avgFocus, favoriteSubject },
       achievements: achievementsList,
     };
-  }, [sessions]);
+  }, [sessions, t]);
 
 
   const value: AppContextType = {

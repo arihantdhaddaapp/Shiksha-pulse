@@ -7,15 +7,17 @@ import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { useState } from 'react';
-
-const navItems = [
-  { href: '/dashboard', icon: Home, label: 'Dashboard' },
-  { href: '/session', icon: Timer, label: 'New Session' },
-];
+import { useLanguage } from '@/hooks/use-language';
 
 export function MobileSidebar() {
   const pathname = usePathname();
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
+
+  const navItems = [
+    { href: '/dashboard', icon: Home, label: t('dashboard') },
+    { href: '/session', icon: Timer, label: t('new_session') },
+  ];
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -27,7 +29,7 @@ export function MobileSidebar() {
       </SheetTrigger>
       <SheetContent side="left" className="flex flex-col p-0">
         <div className="flex items-center justify-center h-20 border-b">
-          <h1 className="text-2xl font-bold text-primary">Shiksha Pulse</h1>
+          <h1 className="text-2xl font-bold text-primary">{t('shiksha_pulse')}</h1>
         </div>
         <nav className="grid gap-2 text-lg font-medium p-6">
           {navItems.map((item) => (

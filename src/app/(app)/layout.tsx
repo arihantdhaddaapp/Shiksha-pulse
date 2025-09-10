@@ -1,7 +1,4 @@
 import { Sidebar } from '@/components/sidebar';
-import { Menu } from 'lucide-react';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Button } from '@/components/ui/button';
 import { MobileSidebar } from '@/components/mobile-sidebar';
 import { UserSetup } from '@/components/user-setup';
 

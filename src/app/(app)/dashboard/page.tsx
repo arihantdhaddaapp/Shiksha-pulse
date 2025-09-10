@@ -5,13 +5,12 @@ import { StreakCard } from '@/components/dashboard/streak-card';
 import { StudyCharts } from '@/components/dashboard/charts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useApp } from '@/hooks/use-app';
-import { Award, BookOpen } from 'lucide-react';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { MoodTrends } from '@/components/dashboard/mood-trends';
+import { Award } from 'lucide-react';
+import { useLanguage } from '@/hooks/use-language';
 
 export default function DashboardPage() {
   const { achievements } = useApp();
+  const { t } = useLanguage();
   const unlockedCount = achievements.filter(a => a.unlocked).length;
 
   return (
@@ -27,12 +26,12 @@ export default function DashboardPage() {
             <MoodTrends />
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
-                    <CardTitle className="text-base font-medium">Achievements</CardTitle>
+                    <CardTitle className="text-base font-medium">{t('achievements')}</CardTitle>
                     <Award className="w-5 h-5 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    <div className="text-2xl font-bold">{unlockedCount} / {achievements.length} unlocked</div>
-                    <p className="text-xs text-muted-foreground pt-1">Keep up the great work!</p>
+                    <div className="text-2xl font-bold">{t('unlocked_achievements', { unlockedCount, totalCount: achievements.length })}</div>
+                    <p className="text-xs text-muted-foreground pt-1">{t('keep_up_great_work')}</p>
                 </CardContent>
             </Card>
         </div>

@@ -1,13 +1,14 @@
 'use client';
-import { Bar, BarChart, Line, LineChart, ResponsiveContainer, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
+import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useApp } from '@/hooks/use-app';
 import { format, subDays, eachDayOfInterval, isSameDay } from 'date-fns';
 import { formatDisplayTime } from '@/lib/utils';
-import { ChartTooltipContent } from '@/components/ui/chart';
+import { useLanguage } from '@/hooks/use-language';
 
 export function StudyCharts() {
   const { sessions } = useApp();
+  const { t } = useLanguage();
 
   const weeklyData = eachDayOfInterval({
     start: subDays(new Date(), 6),
@@ -15,20 +16,18 @@ export function StudyCharts() {
   }).map(day => {
     const daySessions = sessions.filter(s => isSameDay(s.startTime, day));
     const totalMinutes = daySessions.reduce((sum, s) => sum + s.totalMinutes, 0);
-    const avgFocus = daySessions.length > 0 ? daySessions.reduce((sum, s) => sum + s.focusRating, 0) / daySessions.length : null;
     return {
       date: format(day, 'EEE'),
       fullDate: format(day, 'MMM d'),
       totalMinutes,
-      avgFocus,
     };
   });
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Weekly Report</CardTitle>
-        <CardDescription>Your study time and focus over the last 7 days.</CardDescription>
+        <CardTitle>{t('weekly_report')}</CardTitle>
+        <CardDescription>{t('your_study_time_and_focus')}</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="h-[250px]">
@@ -36,7 +35,7 @@ export function StudyCharts() {
             <BarChart data={weeklyData}>
               <CartesianGrid vertical={false} strokeDasharray="3 3" />
               <XAxis dataKey="date" tickLine={false} axisLine={false} stroke="hsl(var(--muted-foreground))" fontSize={12} />
-              <YAxis tickFormatter={(value) => formatDisplayTime(value)} tickLine={false} axisLine={false} stroke="hsl(var(--muted-foreground))" fontSize={12} />
+              <YAxis tickFormatter={(value) => formatDisplayTime(value, t)} tickLine={false} axisLine={false} stroke="hsl(var(--muted-foreground))" fontSize={12} />
               <Tooltip
                 content={({ active, payload, label }) => {
                   if (active && payload && payload.length) {
@@ -47,7 +46,7 @@ export function StudyCharts() {
                           <div className="flex flex-col">
                             <span className="text-[0.70rem] uppercase text-muted-foreground">{data?.fullDate}</span>
                             <span className="font-bold text-foreground">
-                              {formatDisplayTime(payload[0].value as number)}
+                              {formatDisplayTime(payload[0].value as number, t)}
                             </span>
                           </div>
                         </div>

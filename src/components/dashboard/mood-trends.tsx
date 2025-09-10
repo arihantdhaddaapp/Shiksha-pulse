@@ -2,18 +2,20 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useApp } from "@/hooks/use-app";
+import { useLanguage } from "@/hooks/use-language";
 import { Smile } from "lucide-react";
-
-const moodEmojis: {[key: string]: string} = {
-  '😊': 'Happy',
-  '😐': 'Neutral',
-  '😟': 'Anxious',
-  '😢': 'Sad',
-  '😴': 'Tired',
-};
 
 export function MoodTrends() {
   const { sessions } = useApp();
+  const { t } = useLanguage();
+
+  const moodEmojis: {[key: string]: string} = {
+    '😊': t('happy'),
+    '😐': t('neutral'),
+    '😟': t('anxious'),
+    '😢': t('sad'),
+    '😴': t('tired'),
+  };
 
   const moodCounts = sessions.reduce((acc, session) => {
     if (session.userMood) {
@@ -29,7 +31,7 @@ export function MoodTrends() {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-base font-medium">Mood Trends</CardTitle>
+        <CardTitle className="text-base font-medium">{t('mood_trends')}</CardTitle>
         <Smile className="w-5 h-5 text-muted-foreground" />
       </CardHeader>
       <CardContent>
@@ -37,11 +39,11 @@ export function MoodTrends() {
           <>
             <div className="text-4xl">{mostFrequentMood}</div>
             <p className="text-xs text-muted-foreground pt-1">
-              You've felt {moodEmojis[mostFrequentMood] || 'this way'} most often after studying.
+              {t('most_frequent_mood', { mood: moodEmojis[mostFrequentMood] || 'this way' })}
             </p>
           </>
         ) : (
-          <p className="text-sm text-muted-foreground">Log sessions to see your mood trends.</p>
+          <p className="text-sm text-muted-foreground">{t('log_sessions_for_mood')}</p>
         )}
       </CardContent>
     </Card>
