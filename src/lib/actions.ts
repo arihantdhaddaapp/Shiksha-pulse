@@ -1,7 +1,6 @@
 "use server";
 
 import { z } from "zod";
-import { formatDisplayTime } from "./utils";
 import { detectMoodAndMotivate } from "@/ai/flows/motivational-mood-detection";
 
 const sessionInputSchema = z.object({

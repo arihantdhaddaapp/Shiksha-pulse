@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useApp } from '@/hooks/use-app';
 import { Award } from 'lucide-react';
 import { useLanguage } from '@/hooks/use-language';
+import { MoodTrends } from '@/components/dashboard/mood-trends';
 
 export default function DashboardPage() {
   const { achievements } = useApp();
