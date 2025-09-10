@@ -126,12 +126,12 @@ export function PostSessionDialog({ open, onOpenChange, onClose, sessionData }: 
             </div>
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="learning-note">What's on your mind? (optional)</Label>
+            <Label htmlFor="learning-note">What did you learn this session? (optional)</Label>
             <Textarea
               id="learning-note"
               value={learningNote}
               onChange={(e) => setLearningNote(e.target.value)}
-              placeholder="e.g., One thing I learned was... or I felt..."
+              placeholder="e.g., I learned about the superposition principle..."
               rows={4}
             />
           </div>
