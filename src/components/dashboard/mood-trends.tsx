@@ -10,11 +10,12 @@ export function MoodTrends() {
   const { t } = useLanguage();
 
   const moodEmojis: {[key: string]: string} = {
-    '😊': t('happy'),
-    '😐': t('neutral'),
-    '😟': t('anxious'),
     '😢': t('sad'),
     '😴': t('tired'),
+    '😟': t('anxious'),
+    '😐': t('neutral'),
+    '😊': t('happy'),
+    '🤩': t('excited'),
   };
 
   const moodCounts = sessions.reduce((acc, session) => {

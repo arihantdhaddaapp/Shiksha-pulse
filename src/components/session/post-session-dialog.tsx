@@ -43,11 +43,12 @@ export function PostSessionDialog({ open, onOpenChange, onClose, sessionData }: 
   const { toast } = useToast();
 
   const moodOptions = [
-    { emoji: '😊', label: t('happy') },
-    { emoji: '😐', label: t('neutral') },
-    { emoji: '😟', label: t('anxious') },
     { emoji: '😢', label: t('sad') },
     { emoji: '😴', label: t('tired') },
+    { emoji: '😟', label: t('anxious') },
+    { emoji: '😐', label: t('neutral') },
+    { emoji: '😊', label: t('happy') },
+    { emoji: '🤩', label: t('excited') },
   ];
 
   const handleSubmit = async () => {
@@ -96,7 +97,7 @@ export function PostSessionDialog({ open, onOpenChange, onClose, sessionData }: 
 
   return (
     <Dialog open={open} onOpenChange={handleDialogClose}>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{t('great_work')}</DialogTitle>
           <DialogDescription>{t('log_your_session')}</DialogDescription>
@@ -145,11 +146,11 @@ export function PostSessionDialog({ open, onOpenChange, onClose, sessionData }: 
                     key={emoji}
                     onClick={() => setUserMood(emoji)}
                     className={cn(
-                      'flex flex-col items-center gap-1 p-2 rounded-lg transition-all w-1/5',
+                      'flex flex-col items-center gap-1 p-2 rounded-lg transition-all w-1/6',
                       userMood === emoji ? 'bg-primary/20 scale-105' : 'hover:bg-accent/50'
                     )}
                   >
-                    <span className="text-3xl">{emoji}</span>
+                    <span className="text-2xl">{emoji}</span>
                     <span className="text-xs text-muted-foreground">{label}</span>
                   </button>
                 ))}
