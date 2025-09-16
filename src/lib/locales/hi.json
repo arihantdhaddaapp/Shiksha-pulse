@@ -82,5 +82,12 @@
   "journaling_streak_days": "{{days}} दिन की स्ट्रीक",
   "journal_for_days_more": "रिफ्लेक्टर बैज पाने के लिए {{count}} और दिन जर्नल करें।",
   "average_mood": "आजकल का मूड",
-  "your_average_mood_is": "आपका औसत मूड {{mood}} है।"
+  "your_average_mood_is": "आपका औसत मूड {{mood}} है।",
+  "share_streak_title": "मेरी अध्ययन स्ट्रीक देखें!",
+  "share_streak_text": "मैं शिक्षा पल्स में {{days}}-दिन की अध्ययन स्ट्रीक पर हूँ! 🔥",
+  "share_failed_error": "साझा करते समय कुछ गलत हो गया",
+  "copied_to_clipboard_title": "क्लिपबोर्ड पर कॉपी किया गया",
+  "copied_to_clipboard_desc": "आपकी स्ट्रीक का विवरण कॉपी कर लिया गया है।",
+  "share_streak_button": "स्ट्रीक साझा करें",
+  "copy_text_button": "टेक्स्ट कॉपी करें"
 }

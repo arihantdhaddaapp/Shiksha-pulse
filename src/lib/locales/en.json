@@ -82,5 +82,12 @@
   "journaling_streak_days": "{{days}} day streak",
   "journal_for_days_more": "Journal for {{count}} more day(s) to get the Reflector badge.",
   "average_mood": "Mood Nowadays",
-  "your_average_mood_is": "Your average mood is {{mood}}."
+  "your_average_mood_is": "Your average mood is {{mood}}.",
+  "share_streak_title": "Check out my study streak!",
+  "share_streak_text": "I'm on a {{days}}-day study streak in Shiksha Pulse! 🔥",
+  "share_failed_error": "Something went wrong sharing",
+  "copied_to_clipboard_title": "Copied to Clipboard",
+  "copied_to_clipboard_desc": "Your streak details have been copied.",
+  "share_streak_button": "Share Streak",
+  "copy_text_button": "Copy Text"
 }
