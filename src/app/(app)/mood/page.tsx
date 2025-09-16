@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { isToday, isWithinInterval, subDays, format } from 'date-fns';
-import { Edit2, Save, Smile, BarChart3, History } from 'lucide-react';
+import { Save, BarChart3, History, SmilePlus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Session } from '@/lib/types';
 
@@ -70,6 +70,29 @@ export default function MoodJournalPage() {
   const allMoods = useMemo(() => {
     return sessions.filter(s => s.userMood).sort((a, b) => b.startTime - a.startTime);
   }, [sessions]);
+
+  const moodValues: {[key: string]: number} = {
+    '😢': 1, '😴': 2, '😟': 3, '😐': 4, '😊': 5, '🤩': 6,
+  };
+  const valueToMood: {[key: number]: string} = {
+    1: '😢', 2: '😴', 3: '😟', 4: '😐', 5: '😊', 6: '🤩',
+  };
+
+  const averageMood = useMemo(() => {
+    const moodsWithValues = sessions.map(s => s.userMood).filter(m => m && moodValues[m]);
+    if (moodsWithValues.length === 0) return null;
+    
+    const totalValue = moodsWithValues.reduce((sum, mood) => sum + moodValues[mood!], 0);
+    const averageValue = Math.round(totalValue / moodsWithValues.length);
+    const averageEmoji = valueToMood[averageValue];
+    
+    if(!averageEmoji) return null;
+    
+    return {
+      emoji: averageEmoji,
+      label: t(moodEmojis[averageEmoji]),
+    };
+  }, [sessions, t]);
 
   return (
     <div className="space-y-6">
@@ -182,9 +205,26 @@ export default function MoodJournalPage() {
                 </div>
             </CardContent>
           </Card>
+          <Card>
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2"><SmilePlus className="w-5 h-5"/>{t('average_mood')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {averageMood ? (
+                <>
+                  <div className="text-4xl">{averageMood.emoji}</div>
+                  <p className="text-xs text-muted-foreground pt-1">
+                    {t('your_average_mood_is', { mood: averageMood.label })}
+                  </p>
+                </>
+              ) : (
+                <p className="text-sm text-muted-foreground">{t('not_enough_data')}</p>
+              )}
+            </CardContent>
+          </Card>
            <Card>
             <CardHeader>
-                <CardTitle className="flex items-center gap-2"><Smile className="w-5 h-5"/>{t('last_3_days')}</CardTitle>
+                <CardTitle className="flex items-center gap-2"><History className="w-5 h-5"/>{t('last_3_days')}</CardTitle>
             </CardHeader>
              <CardContent>
                 <div className="space-y-3">
