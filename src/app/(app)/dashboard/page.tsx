@@ -9,6 +9,7 @@ import { Award } from 'lucide-react';
 import { useLanguage } from '@/hooks/use-language';
 import { MoodTrends } from '@/components/dashboard/mood-trends';
 import { JournalingStreakCard } from '@/components/dashboard/journaling-streak-card';
+import { AverageMoodCard } from '@/components/dashboard/average-mood-card';
 
 export default function DashboardPage() {
   const { achievements } = useApp();
@@ -26,6 +27,7 @@ export default function DashboardPage() {
         <div className="space-y-6">
             <StreakCard />
             <MoodTrends />
+            <AverageMoodCard />
             <JournalingStreakCard />
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">

@@ -79,5 +79,7 @@
   "reflector_badge_unlocked": "रिफ्लेक्टर बैज अनलॉक!",
   "great_job_reflecting": "अपने सीखने पर विचार करने के लिए बहुत बढ़िया काम।",
   "journaling_streak_days": "{{days}} दिन की स्ट्रीक",
-  "journal_for_days_more": "रिफ्लेक्टर बैज पाने के लिए {{count}} और दिन जर्नल करें।"
+  "journal_for_days_more": "रिफ्लेक्टर बैज पाने के लिए {{count}} और दिन जर्नल करें।",
+  "average_mood": "औसत मूड",
+  "your_average_mood_is": "आपका औसत मूड {{mood}} है।"
 }
