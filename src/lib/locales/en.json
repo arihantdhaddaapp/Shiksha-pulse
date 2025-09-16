@@ -81,6 +81,6 @@
   "great_job_reflecting": "Great job reflecting on your learning.",
   "journaling_streak_days": "{{days}} day streak",
   "journal_for_days_more": "Journal for {{count}} more day(s) to get the Reflector badge.",
-  "average_mood": "Average Mood",
+  "average_mood": "Mood Nowadays",
   "your_average_mood_is": "Your average mood is {{mood}}."
 }
