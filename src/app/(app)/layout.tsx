@@ -16,7 +16,7 @@ export default function AppLayout({
             <MobileSidebar />
             <h1 className="text-xl font-bold text-primary">Shiksha Pulse</h1>
         </header>
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 bg-background/90">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 bg-background/90 overflow-auto">
           {children}
         </main>
       </div>

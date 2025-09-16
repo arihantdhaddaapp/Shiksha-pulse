@@ -12,6 +12,7 @@ export interface AppContextType {
   user: User | null;
   setUser: React.Dispatch<React.SetStateAction<User | null>>;
   sessions: Session[];
+  setSessions: React.Dispatch<React.SetStateAction<Session[]>>;
   achievements: Achievement[];
   currentStreak: { streak: Streak; days: number };
   stats: {
@@ -140,6 +141,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     user,
     setUser,
     sessions,
+    setSessions,
     achievements,
     currentStreak,
     stats,

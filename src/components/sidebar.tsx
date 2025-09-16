@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Timer, Languages } from 'lucide-react';
+import { Home, Timer, Languages, Smile } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useApp } from '@/hooks/use-app';
 import { cn } from '@/lib/utils';
@@ -24,6 +24,7 @@ export function Sidebar() {
   const navItems = [
     { href: '/dashboard', icon: Home, label: t('dashboard') },
     { href: '/session', icon: Timer, label: t('new_session') },
+    { href: '/mood', icon: Smile, label: t('mood_journal') },
   ];
 
   return (

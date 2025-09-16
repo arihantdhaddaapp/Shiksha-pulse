@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Timer, Menu } from 'lucide-react';
+import { Home, Timer, Menu, Smile } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -17,6 +17,7 @@ export function MobileSidebar() {
   const navItems = [
     { href: '/dashboard', icon: Home, label: t('dashboard') },
     { href: '/session', icon: Timer, label: t('new_session') },
+    { href: '/mood', icon: Smile, label: t('mood_journal') },
   ];
 
   return (

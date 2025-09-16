@@ -57,5 +57,22 @@
   "save": "Save",
   "student": "Student",
   "min": "min",
-  "hr": "hr"
+  "hr": "hr",
+  "mood_journal": "Mood Journal",
+  "todays_entry": "Today's Entry",
+  "todays_entry_desc": "Log and edit your mood for today.",
+  "how_are_you_feeling_today": "How are you feeling today?",
+  "todays_note": "Today's Note",
+  "note_placeholder": "Write a short note about your day...",
+  "no_session_today": "You haven't logged a study session today. Complete a session to log your mood.",
+  "no_note_provided": "No note provided.",
+  "mood_history": "Mood History",
+  "all_your_past_moods": "All your past mood entries.",
+  "no_moods_logged": "No moods logged yet. Complete a session to start tracking.",
+  "mood_summary": "Mood Summary",
+  "overall_counts": "Overall Counts",
+  "most_common_mood": "Most Common Mood",
+  "not_enough_data": "Not enough data.",
+  "last_3_days": "Last 3 Days",
+  "no_moods_last_3_days": "No moods logged in the last 3 days."
 }
