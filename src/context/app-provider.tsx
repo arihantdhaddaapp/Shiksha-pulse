@@ -15,6 +15,7 @@ export interface AppContextType {
   setSessions: React.Dispatch<React.SetStateAction<Session[]>>;
   achievements: Achievement[];
   currentStreak: { streak: Streak; days: number };
+  journalingStreak: number;
   stats: {
     todayMinutes: number;
     weeklyMinutes: number;
@@ -65,7 +66,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, [t]);
 
-  const { currentStreak, stats, achievements } = useMemo(() => {
+  const { currentStreak, stats, achievements, journalingStreak } = useMemo(() => {
     const today = new Date();
     const oneWeekAgo = subDays(today, 6);
 
@@ -109,6 +110,27 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
     }
     
+    // Calculate journaling streak
+    const uniqueJournalingDays = [...new Set(sessions.filter(s => s.learningNote).map(s => startOfDay(s.startTime).getTime()))].sort((a, b) => b - a);
+    let journalingStreakDays = 0;
+    if (uniqueJournalingDays.length > 0) {
+        const hasJournaledToday = isSameDay(uniqueJournalingDays[0], today);
+        const hasJournaledYesterday = uniqueJournalingDays.length > 1 && isSameDay(uniqueJournalingDays[0], subDays(today, 1));
+
+        if (hasJournaledToday || hasJournaledYesterday) {
+            journalingStreakDays = 1;
+            for (let i = 0; i < uniqueJournalingDays.length - 1; i++) {
+                const diff = differenceInCalendarDays(uniqueJournalingDays[i], uniqueJournalingDays[i+1]);
+                if (diff === 1) {
+                    journalingStreakDays++;
+                } else {
+                    break;
+                }
+            }
+             if (!hasJournaledToday) journalingStreakDays--;
+        }
+    }
+    
     // Check achievements
     const unlockedAchievements = new Set<string>();
     if (sessions.length > 0) unlockedAchievements.add('first-timer');
@@ -120,6 +142,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const uniqueSubjects = new Set(sessions.map(s => s.subject));
     if (uniqueSubjects.size >= 3) unlockedAchievements.add('variety-star');
     if (sessions.filter(s => s.learningNote).length >= 3) unlockedAchievements.add('note-taker');
+    if (journalingStreakDays >= 3) unlockedAchievements.add('reflector');
     
     const achievementsList = ACHIEVEMENTS_DATA.map(ach => ({
         ...ach,
@@ -133,6 +156,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       },
       stats: { todayMinutes, weeklyMinutes, avgFocus, favoriteSubject },
       achievements: achievementsList,
+      journalingStreak: journalingStreakDays
     };
   }, [sessions, t]);
 
@@ -144,6 +168,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setSessions,
     achievements,
     currentStreak,
+    journalingStreak,
     stats,
     addSession,
     isLoading,

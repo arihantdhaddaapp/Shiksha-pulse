@@ -74,5 +74,10 @@
   "most_common_mood": "सबसे आम मूड",
   "not_enough_data": "अपर्याप्त डेटा।",
   "last_3_days": "पिछले 3 दिन",
-  "no_moods_last_3_days": "पिछले 3 दिनों में कोई मूड लॉग नहीं किया गया।"
+  "no_moods_last_3_days": "पिछले 3 दिनों में कोई मूड लॉग नहीं किया गया।",
+  "journaling_streak": "जर्नलिंग स्ट्रीक",
+  "reflector_badge_unlocked": "रिफ्लेक्टर बैज अनलॉक!",
+  "great_job_reflecting": "अपने सीखने पर विचार करने के लिए बहुत बढ़िया काम।",
+  "journaling_streak_days": "{{days}} दिन की स्ट्रीक",
+  "journal_for_days_more": "रिफ्लेक्टर बैज पाने के लिए {{count}} और दिन जर्नल करें।"
 }

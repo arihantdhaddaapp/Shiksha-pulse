@@ -1,5 +1,5 @@
 import type { Streak, Achievement } from '@/lib/types';
-import { Sparkles, Zap, Flame, Target, Rocket, Gem, Crown, Timer, BookCopy, Star, FastForward, Hourglass, CalendarDays, BookOpen, Repeat, StickyNote } from 'lucide-react';
+import { Sparkles, Zap, Flame, Target, Rocket, Gem, Crown, Timer, BookCopy, Star, FastForward, Hourglass, CalendarDays, BookOpen, Repeat, StickyNote, BookText } from 'lucide-react';
 
 export const STREAKS_DATA: Streak[] = [
   { level: 0, name: 'No Streak', description: 'Start studying to build your streak!', icon: Sparkles, color: 'text-slate-400' },
@@ -22,4 +22,5 @@ export const ACHIEVEMENTS_DATA: Omit<Achievement, 'unlocked'>[] = [
     { id: 'variety-star', name: 'Variety Star', description: 'Study 3 different subjects.', icon: BookOpen },
     { id: 'comeback-kid', name: 'Comeback Kid', description: 'Resume studying after missing a day.', icon: Repeat },
     { id: 'note-taker', name: 'Note Taker', description: 'Add learning notes to 3 sessions.', icon: StickyNote },
+    { id: 'reflector', name: 'Reflector', description: 'Journal for 3 days in a row.', icon: BookText },
 ];

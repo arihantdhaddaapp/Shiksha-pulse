@@ -74,5 +74,10 @@
   "most_common_mood": "Most Common Mood",
   "not_enough_data": "Not enough data.",
   "last_3_days": "Last 3 Days",
-  "no_moods_last_3_days": "No moods logged in the last 3 days."
+  "no_moods_last_3_days": "No moods logged in the last 3 days.",
+  "journaling_streak": "Journaling Streak",
+  "reflector_badge_unlocked": "Reflector Badge Unlocked!",
+  "great_job_reflecting": "Great job reflecting on your learning.",
+  "journaling_streak_days": "{{days}} day streak",
+  "journal_for_days_more": "Journal for {{count}} more day(s) to get the Reflector badge."
 }
