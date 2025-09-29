@@ -93,21 +93,6 @@
   "take_a_break": "Take a break!",
   "break_time": "Break",
   "end_break": "End Break",
-  "timer_settings": "Timer Settings",
-  "timer_settings_desc": "Configure your study and break durations.",
-  "timer_settings_break_desc": "Set a reminder to take a break during your study session.",
-  "study_duration_minutes": "Study duration: {{minutes}} minutes",
-  "break_duration_minutes": "Break duration: {{minutes}} minutes",
-  "study_duration": "Study Duration (minutes)",
-  "break_duration": "Break Duration (minutes)",
-  "break_reminder_label": "Remind me to take a break after",
-  "save_and_reset": "Save Settings",
   "session_paused": "Session Paused",
-  "break_paused": "Break Paused",
-  "start_your_break_desc": "You've earned it! Ready to start your break?",
-  "break_reminder_title": "Time for a break?",
-  "break_reminder_desc": "You've been studying for {{minutes}} minutes. Would you like to take a break?",
-  "start_break": "Start Break",
-  "continue_studying": "Continue Studying",
-  "skip_break_and_end": "Skip & End Session"
+  "break_paused": "Break Paused"
 }

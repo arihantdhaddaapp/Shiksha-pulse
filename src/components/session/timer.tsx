@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import { Play, Pause, StopCircle, Settings, Coffee, Bell } from 'lucide-react';
+import { useState } from 'react';
+import { Play, Pause, StopCircle, Coffee } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { PostSessionDialog } from './post-session-dialog';
@@ -9,25 +9,12 @@ import type { Session } from '@/lib/types';
 import { useTimer } from '@/hooks/use-timer';
 import { useLanguage } from '@/hooks/use-language';
 import { cn } from '@/lib/utils';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter
-} from '@/components/ui/dialog';
-import { Label } from '@/components/ui/label';
-import { Input } from '@/components/ui/input';
 
 export function Timer() {
   const { t } = useLanguage();
   const [showPostSessionDialog, setShowPostSessionDialog] = useState(false);
-  const [showSettingsDialog, setShowSettingsDialog] = useState(true);
   const [sessionData, setSessionData] = useState<Omit<Session, 'id' | 'displayTime' | 'totalMinutes'> | null>(null);
   
-  const [breakReminderMinutes, setBreakReminderMinutes] = useState(25);
-
   const onSessionEnd = (data: Omit<Session, 'id' | 'displayTime' | 'totalMinutes'>) => {
     if(data && data.totalStudySeconds > 0) {
         setSessionData(data);
@@ -42,15 +29,13 @@ export function Timer() {
     isActive,
     isPaused,
     mode,
-    isBreakReminderPending,
     handleStart,
     handlePause,
     handleResume,
     handleEnd,
     handleReset,
     startBreak,
-    skipBreakReminder,
-  } = useTimer(breakReminderMinutes, onSessionEnd);
+  } = useTimer(onSessionEnd);
 
 
   const onEnd = () => {
@@ -67,11 +52,6 @@ export function Timer() {
     setShowPostSessionDialog(false);
     setSessionData(null);
     handleReset();
-  }
-  
-  const handleSettingsSave = () => {
-    handleReset();
-    setShowSettingsDialog(false);
   }
   
   const timerTitle = () => {
@@ -104,9 +84,6 @@ export function Timer() {
                <div className="flex items-center gap-2">
                 <Button size="lg" className="w-48" onClick={handleStart}>
                     <Play className="mr-2 h-5 w-5" /> {t('start')}
-                </Button>
-                 <Button size="lg" variant="outline" onClick={() => setShowSettingsDialog(true)}>
-                    <Settings />
                 </Button>
               </div>
             ) : (
@@ -141,45 +118,6 @@ export function Timer() {
             sessionData={sessionData}
         />
       )}
-      <Dialog open={showSettingsDialog} onOpenChange={setShowSettingsDialog}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t('timer_settings')}</DialogTitle>
-            <DialogDescription>{t('timer_settings_break_desc')}</DialogDescription>
-          </DialogHeader>
-          <div className="space-y-4 py-4">
-            <div className="space-y-2">
-              <Label htmlFor="break-reminder">{t('break_reminder_label')}</Label>
-              <div className="flex items-center gap-2">
-                <Input
-                  id="break-reminder"
-                  type="number"
-                  value={breakReminderMinutes}
-                  onChange={(e) => setBreakReminderMinutes(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                  min={1}
-                />
-                <span>{t('min')}</span>
-              </div>
-            </div>
-          </div>
-          <DialogFooter>
-            <Button onClick={handleSettingsSave}>{t('save_and_reset')}</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      <Dialog open={isBreakReminderPending}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2"><Bell /> {t('break_reminder_title')}</DialogTitle>
-            <DialogDescription>{t('break_reminder_desc', {minutes: breakReminderMinutes})}</DialogDescription>
-          </DialogHeader>
-          <DialogFooter className="sm:justify-center gap-2">
-            <Button onClick={startBreak}>{t('start_break')}</Button>
-            <Button variant="outline" onClick={skipBreakReminder}>{t('continue_studying')}</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </>
   );
 }
