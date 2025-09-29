@@ -1,7 +1,8 @@
+
 "use client";
 
 import { useState } from 'react';
-import { Play, Pause, StopCircle, Coffee } from 'lucide-react';
+import { Play, Pause, StopCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { PostSessionDialog } from './post-session-dialog';
@@ -28,13 +29,11 @@ export function Timer() {
     time,
     isActive,
     isPaused,
-    mode,
     handleStart,
     handlePause,
     handleResume,
     handleEnd,
     handleReset,
-    startBreak,
   } = useTimer(onSessionEnd);
 
 
@@ -55,10 +54,7 @@ export function Timer() {
   }
   
   const timerTitle = () => {
-    if (mode === 'study') {
-      return isPaused ? t('session_paused') : t('study_session');
-    }
-    return isPaused ? t('break_paused') : t('break_time');
+    return isPaused ? t('session_paused') : t('study_session');
   }
 
   return (
@@ -66,16 +62,10 @@ export function Timer() {
       <Card className="w-full max-w-md shadow-2xl">
         <CardContent className="p-8 flex flex-col items-center justify-center gap-8">
           <div className="text-center">
-            <p className={cn(
-              "text-lg text-muted-foreground",
-              mode === 'break' && "text-accent"
-            )}>
+            <p className="text-lg text-muted-foreground">
               {timerTitle()}
             </p>
-            <div className={cn(
-                "font-bold text-7xl md:text-8xl tabular-nums tracking-tighter",
-                mode === 'break' ? "text-accent" : "text-primary"
-            )}>
+            <div className="font-bold text-7xl md:text-8xl tabular-nums tracking-tighter text-primary">
               {formatTime(time)}
             </div>
           </div>
@@ -88,21 +78,11 @@ export function Timer() {
               </div>
             ) : (
               <>
-                <Button size="lg" variant="outline" className="w-24" onClick={isPaused ? handleResume : handlePause}>
+                <Button size="lg" variant="outline" className="w-32" onClick={isPaused ? handleResume : handlePause}>
                   {isPaused ? <Play className="mr-2 h-5 w-5" /> : <Pause className="mr-2 h-5 w-5" />}
                   {isPaused ? t('resume') : t('pause')}
                 </Button>
-                {mode === 'study' && (
-                  <Button size="lg" variant="secondary" className="w-24" onClick={startBreak}>
-                    <Coffee className="mr-2 h-5 w-5" /> {t('break_time')}
-                  </Button>
-                )}
-                 {mode === 'break' && (
-                  <Button size="lg" variant="secondary" className="w-24" onClick={handleResume}>
-                    <Play className="mr-2 h-5 w-5" /> {t('resume')}
-                  </Button>
-                )}
-                <Button size="lg" variant="destructive" className="w-24" onClick={onEnd}>
+                <Button size="lg" variant="destructive" className="w-32" onClick={onEnd}>
                   <StopCircle className="mr-2 h-5 w-5" /> {t('end')}
                 </Button>
               </>

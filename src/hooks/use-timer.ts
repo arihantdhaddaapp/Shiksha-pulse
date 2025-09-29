@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useRef, useCallback, useEffect } from 'react';
@@ -6,7 +7,6 @@ import type { Session } from '@/lib/types';
 export const useTimer = (
   onSessionEnd: (data: Omit<Session, 'id' | 'displayTime' | 'totalMinutes'>) => void
 ) => {
-  const [mode, setMode] = useState<'study' | 'break'>('study');
   const [time, setTime] = useState(0);
   const [isActive, setIsActive] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
@@ -16,18 +16,15 @@ export const useTimer = (
   const totalStudySecondsRef = useRef(0);
   const pauseStartTimeRef = useRef(0);
   const totalPauseSecondsRef = useRef(0);
-  const lastBreakTimeRef = useRef(0);
 
 
   const handleStart = useCallback(() => {
     setIsActive(true);
     setIsPaused(false);
     setTime(0);
-    setMode('study');
     startTimeRef.current = Date.now();
     totalStudySecondsRef.current = 0;
     totalPauseSecondsRef.current = 0;
-    lastBreakTimeRef.current = 0;
 
     countRef.current = setInterval(() => {
       setTime(prev => prev + 1);
@@ -44,38 +41,28 @@ export const useTimer = (
     setIsPaused(false);
     if (pauseStartTimeRef.current > 0) {
       const pauseDuration = (Date.now() - pauseStartTimeRef.current) / 1000;
-      if (mode === 'study') {
-        totalPauseSecondsRef.current += pauseDuration;
-      }
+      totalPauseSecondsRef.current += pauseDuration;
     }
     
-    setMode('study'); // Always resume to study mode
-
     countRef.current = setInterval(() => {
       setTime(prev => prev + 1);
     }, 1000);
-  }, [mode]);
+  }, []);
 
   const handleReset = useCallback(() => {
     if (countRef.current) clearInterval(countRef.current);
     setIsActive(false);
     setIsPaused(false);
-    setMode('study');
     setTime(0);
     totalStudySecondsRef.current = 0;
     totalPauseSecondsRef.current = 0;
-    lastBreakTimeRef.current = 0;
   }, []);
 
   const handleEnd = useCallback(() => {
     if (countRef.current) clearInterval(countRef.current);
     
     if (isActive) {
-      if (mode === 'study') {
         totalStudySecondsRef.current = time;
-      } else { // if ending during a break, add study time up to the break start
-        totalStudySecondsRef.current = lastBreakTimeRef.current;
-      }
     }
     
     const sessionData = {
@@ -87,19 +74,8 @@ export const useTimer = (
     
     onSessionEnd(sessionData);
     handleReset();
-  }, [isActive, time, mode, onSessionEnd, handleReset]);
+  }, [isActive, time, onSessionEnd, handleReset]);
 
-  const startBreak = () => {
-    if(countRef.current) clearInterval(countRef.current);
-    setMode('break');
-    lastBreakTimeRef.current = time;
-    setTime(0); // Reset timer for break
-    setIsPaused(true); // Pause the break timer initially
-    countRef.current = setInterval(() => {
-        setTime(prev => prev + 1);
-    }, 1000);
-    setIsPaused(false);
-  };
 
   // Cleanup on unmount
   useEffect(() => {
@@ -113,12 +89,10 @@ export const useTimer = (
     time,
     isActive,
     isPaused,
-    mode,
     handleStart,
     handlePause,
     handleResume,
     handleEnd,
     handleReset,
-    startBreak,
   };
 };

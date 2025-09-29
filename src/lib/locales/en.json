@@ -90,9 +90,5 @@
   "copied_to_clipboard_desc": "Your streak details have been copied.",
   "share_streak_button": "Share Streak",
   "copy_text_button": "Copy Text",
-  "take_a_break": "Take a break!",
-  "break_time": "Break",
-  "end_break": "End Break",
-  "session_paused": "Session Paused",
-  "break_paused": "Break Paused"
+  "session_paused": "Session Paused"
 }
