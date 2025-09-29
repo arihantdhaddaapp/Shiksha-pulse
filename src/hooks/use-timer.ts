@@ -13,6 +13,14 @@ export const useTimer = (studyDurationMinutes: number, breakDurationMinutes: num
   const totalStudySecondsRef = useRef(0);
   const cycleCountRef = useRef(0);
 
+  // Effect to reset time when durations change
+  useEffect(() => {
+    if (!isActive) {
+      setTime(studyDurationMinutes * 60);
+    }
+  }, [studyDurationMinutes, isActive]);
+
+
   const handleStart = useCallback(() => {
     setIsActive(true);
     setIsPaused(false);
