@@ -90,5 +90,8 @@
   "copied_to_clipboard_desc": "Your streak details have been copied.",
   "share_streak_button": "Share Streak",
   "copy_text_button": "Copy Text",
-  "session_paused": "Session Paused"
+  "session_paused": "Session Paused",
+  "recent_sessions": "Recent Sessions",
+  "your_last_5_sessions": "Your last 5 study sessions.",
+  "no_sessions_yet": "No sessions logged yet. Start a new session to begin."
 }

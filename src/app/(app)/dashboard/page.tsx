@@ -10,6 +10,7 @@ import { useLanguage } from '@/hooks/use-language';
 import { MoodTrends } from '@/components/dashboard/mood-trends';
 import { JournalingStreakCard } from '@/components/dashboard/journaling-streak-card';
 import { AverageMoodCard } from '@/components/dashboard/average-mood-card';
+import { RecentSessions } from '@/components/dashboard/recent-sessions';
 
 export default function DashboardPage() {
   const { achievements } = useApp();
@@ -21,8 +22,9 @@ export default function DashboardPage() {
       <WelcomeHeader />
       <StatsGrid />
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-2 space-y-6">
             <StudyCharts />
+            <RecentSessions />
         </div>
         <div className="space-y-6">
             <StreakCard />

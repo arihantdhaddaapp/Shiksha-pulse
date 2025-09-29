@@ -80,7 +80,7 @@
   "reflector_badge_unlocked": "रिफ्लेक्टर बैज अनलॉक!",
   "great_job_reflecting": "अपने सीखने पर विचार करने के लिए बहुत बढ़िया काम।",
   "journaling_streak_days": "{{days}} दिन की स्ट्रीक",
-  "journal_for_days_more": "रिफ्लेクター बैज पाने के लिए {{count}} और दिन जर्नल करें।",
+  "journal_for_days_more": "रिफ्लेक्टर बैज पाने के लिए {{count}} और दिन जर्नल करें।",
   "average_mood": "आजकल का मूड",
   "your_average_mood_is": "आपका औसत मूड {{mood}} है।",
   "share_streak_title": "मेरी अध्ययन स्ट्रीक देखें!",
@@ -90,5 +90,8 @@
   "copied_to_clipboard_desc": "आपकी स्ट्रीक का विवरण कॉपी कर लिया गया है।",
   "share_streak_button": "स्ट्रीक साझा करें",
   "copy_text_button": "टेक्स्ट कॉपी करें",
-  "session_paused": "सत्र रुका हुआ है"
+  "session_paused": "सत्र रुका हुआ है",
+  "recent_sessions": "हाल के सत्र",
+  "your_last_5_sessions": "आपके पिछले 5 अध्ययन सत्र।",
+  "no_sessions_yet": "अभी तक कोई सत्र लॉग नहीं किया गया है। शुरू करने के लिए एक नया सत्र शुरू करें।"
 }
