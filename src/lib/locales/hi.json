@@ -89,5 +89,8 @@
   "copied_to_clipboard_title": "क्लिपबोर्ड पर कॉपी किया गया",
   "copied_to_clipboard_desc": "आपकी स्ट्रीक का विवरण कॉपी कर लिया गया है।",
   "share_streak_button": "स्ट्रीक साझा करें",
-  "copy_text_button": "टेक्स्ट कॉपी करें"
+  "copy_text_button": "टेक्स्ट कॉपी करें",
+  "take_a_break": "ब्रेक",
+  "break_time": "ब्रेक का समय",
+  "end_break": "ब्रेक समाप्त करें"
 }

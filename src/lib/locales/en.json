@@ -89,5 +89,8 @@
   "copied_to_clipboard_title": "Copied to Clipboard",
   "copied_to_clipboard_desc": "Your streak details have been copied.",
   "share_streak_button": "Share Streak",
-  "copy_text_button": "Copy Text"
+  "copy_text_button": "Copy Text",
+  "take_a_break": "Break",
+  "break_time": "Break Time",
+  "end_break": "End Break"
 }
