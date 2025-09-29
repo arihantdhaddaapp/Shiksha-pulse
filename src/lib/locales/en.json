@@ -97,6 +97,8 @@
   "timer_settings_desc": "Configure your study and break durations.",
   "study_duration_minutes": "Study duration: {{minutes}} minutes",
   "break_duration_minutes": "Break duration: {{minutes}} minutes",
+  "study_duration": "Study Duration (minutes)",
+  "break_duration": "Break Duration (minutes)",
   "save_and_reset": "Save and Reset",
   "session_paused": "Session Paused",
   "break_paused": "Break Paused"

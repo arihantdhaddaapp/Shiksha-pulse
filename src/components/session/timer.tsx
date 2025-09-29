@@ -18,7 +18,7 @@ import {
   DialogFooter
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
-import { Slider } from '@/components/ui/slider';
+import { Input } from '@/components/ui/input';
 
 export function Timer() {
   const { t } = useLanguage();
@@ -141,23 +141,23 @@ export function Timer() {
           </DialogHeader>
           <div className="space-y-6 py-4">
             <div className="space-y-2">
-              <Label>{t('study_duration_minutes', { minutes: studyMinutes })}</Label>
-              <Slider
-                value={[studyMinutes]}
-                onValueChange={(value) => setStudyMinutes(value[0])}
-                min={5}
-                max={120}
-                step={5}
+              <Label htmlFor="study-duration">{t('study_duration')}</Label>
+              <Input
+                id="study-duration"
+                type="number"
+                value={studyMinutes}
+                onChange={(e) => setStudyMinutes(Math.max(1, parseInt(e.target.value, 10) || 1))}
+                min={1}
               />
             </div>
             <div className="space-y-2">
-              <Label>{t('break_duration_minutes', { minutes: breakMinutes })}</Label>
-              <Slider
-                value={[breakMinutes]}
-                onValueChange={(value) => setBreakMinutes(value[0])}
+              <Label htmlFor="break-duration">{t('break_duration')}</Label>
+              <Input
+                id="break-duration"
+                type="number"
+                value={breakMinutes}
+                onChange={(e) => setBreakMinutes(Math.max(1, parseInt(e.target.value, 10) || 1))}
                 min={1}
-                max={30}
-                step={1}
               />
             </div>
           </div>

@@ -97,7 +97,9 @@
   "timer_settings_desc": "अपने अध्ययन और ब्रेक की अवधि कॉन्फ़िगर करें।",
   "study_duration_minutes": "अध्ययन अवधि: {{minutes}} मिनट",
   "break_duration_minutes": "ब्रेक अवधि: {{minutes}} मिनट",
+  "study_duration": "अध्ययन अवधि (मिनट)",
+  "break_duration": "ब्रेक अवधि (मिनट)",
   "save_and_reset": "सहेजें और रीसेट करें",
-  "session_paused": "सत्र रुका ہوا है",
+  "session_paused": "सत्र रुका हुआ है",
   "break_paused": "ब्रेक रुका हुआ है"
 }
