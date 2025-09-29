@@ -4,113 +4,122 @@ import { useState, useRef, useCallback, useEffect } from 'react';
 import type { Session } from '@/lib/types';
 
 export const useTimer = (
-  studyDurationMinutes: number, 
-  breakDurationMinutes: number,
+  breakReminderMinutes: number, 
   onSessionEnd: (data: Omit<Session, 'id' | 'displayTime' | 'totalMinutes'>) => void
 ) => {
   const [mode, setMode] = useState<'study' | 'break'>('study');
-  const [time, setTime] = useState(studyDurationMinutes * 60);
+  const [time, setTime] = useState(0);
   const [isActive, setIsActive] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
-  const [isBreakPending, setIsBreakPending] = useState(false);
+  const [isBreakReminderPending, setIsBreakReminderPending] = useState(false);
 
   const countRef = useRef<NodeJS.Timeout | null>(null);
   const startTimeRef = useRef(0);
   const totalStudySecondsRef = useRef(0);
-  const cycleCountRef = useRef(0);
-
-  // Effect to reset time when durations change
-  useEffect(() => {
-    if (!isActive) {
-      setTime(studyDurationMinutes * 60);
-    }
-  }, [studyDurationMinutes, isActive]);
+  const pauseStartTimeRef = useRef(0);
+  const totalPauseSecondsRef = useRef(0);
+  const lastBreakTimeRef = useRef(0);
 
 
   const handleStart = useCallback(() => {
     setIsActive(true);
     setIsPaused(false);
-    setTime(studyDurationMinutes * 60);
+    setTime(0);
     setMode('study');
     startTimeRef.current = Date.now();
     totalStudySecondsRef.current = 0;
-    cycleCountRef.current = 0;
-    setIsBreakPending(false);
+    totalPauseSecondsRef.current = 0;
+    lastBreakTimeRef.current = 0;
+    setIsBreakReminderPending(false);
 
     countRef.current = setInterval(() => {
-      setTime(prev => prev - 1);
+      setTime(prev => prev + 1);
     }, 1000);
-  }, [studyDurationMinutes]);
+  }, []);
 
   const handlePause = useCallback(() => {
     if (countRef.current) clearInterval(countRef.current);
     setIsPaused(true);
+    pauseStartTimeRef.current = Date.now();
   }, []);
 
   const handleResume = useCallback(() => {
     setIsPaused(false);
+    if (pauseStartTimeRef.current > 0) {
+      const pauseDuration = (Date.now() - pauseStartTimeRef.current) / 1000;
+      if (mode === 'study') {
+        totalPauseSecondsRef.current += pauseDuration;
+      }
+    }
+    
+    setMode('study'); // Always resume to study mode
+
     countRef.current = setInterval(() => {
-      setTime(prev => prev - 1);
+      setTime(prev => prev + 1);
     }, 1000);
-  }, []);
+  }, [mode]);
 
   const handleReset = useCallback(() => {
     if (countRef.current) clearInterval(countRef.current);
     setIsActive(false);
     setIsPaused(false);
-    setIsBreakPending(false);
+    setIsBreakReminderPending(false);
     setMode('study');
-    setTime(studyDurationMinutes * 60);
+    setTime(0);
     totalStudySecondsRef.current = 0;
-    cycleCountRef.current = 0;
-  }, [studyDurationMinutes]);
+    totalPauseSecondsRef.current = 0;
+    lastBreakTimeRef.current = 0;
+  }, []);
 
   const handleEnd = useCallback(() => {
     if (countRef.current) clearInterval(countRef.current);
     
-    // Add remaining study time if the session is ended during a study period
-    if (mode === 'study' && isActive) {
-      const elapsedInCurrentStudy = (studyDurationMinutes * 60) - time;
-      totalStudySecondsRef.current += elapsedInCurrentStudy;
+    if (isActive) {
+      if (mode === 'study') {
+        totalStudySecondsRef.current = time;
+      } else { // if ending during a break, add study time up to the break start
+        totalStudySecondsRef.current = lastBreakTimeRef.current;
+      }
     }
-
+    
     const sessionData = {
         startTime: startTimeRef.current,
         endTime: Date.now(),
         pauseEvents: [], 
-        totalStudySeconds: totalStudySecondsRef.current,
+        totalStudySeconds: totalStudySecondsRef.current - totalPauseSecondsRef.current,
     };
     
     onSessionEnd(sessionData);
     handleReset();
-  }, [mode, isActive, time, studyDurationMinutes, handleReset, onSessionEnd]);
+  }, [isActive, time, mode, onSessionEnd, handleReset]);
 
   const startBreak = () => {
-    setIsBreakPending(false);
+    setIsBreakReminderPending(false);
+    if(countRef.current) clearInterval(countRef.current);
     setMode('break');
-    setTime(breakDurationMinutes * 60);
-    // Timer is already running, no need to start a new interval
+    lastBreakTimeRef.current = time;
+    setTime(0); // Reset timer for break
+    setIsPaused(true); // Pause the break timer initially
+    countRef.current = setInterval(() => {
+        setTime(prev => prev + 1);
+    }, 1000);
+    setIsPaused(false);
   };
 
-  const skipBreak = () => {
-    setIsBreakPending(false);
-    handleEnd();
+  const skipBreakReminder = () => {
+    setIsBreakReminderPending(false);
+    handleResume();
   }
 
   useEffect(() => {
-    if (time <= 0 && isActive) {
-      if (mode === 'study') {
-        if (countRef.current) clearInterval(countRef.current);
-        totalStudySecondsRef.current += studyDurationMinutes * 60;
-        cycleCountRef.current++;
-        setIsBreakPending(true);
-        setIsPaused(true);
-      } else { // mode === 'break'
-        setMode('study');
-        setTime(studyDurationMinutes * 60);
-      }
+    if (isActive && !isPaused && mode === 'study' && breakReminderMinutes > 0) {
+        const reminderSeconds = breakReminderMinutes * 60;
+        if (time > 0 && time % reminderSeconds === 0) {
+            handlePause();
+            setIsBreakReminderPending(true);
+        }
     }
-  }, [time, isActive, mode, studyDurationMinutes, breakDurationMinutes]);
+  }, [time, isActive, isPaused, mode, breakReminderMinutes, handlePause]);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -125,13 +134,13 @@ export const useTimer = (
     isActive,
     isPaused,
     mode,
-    isBreakPending,
+    isBreakReminderPending,
     handleStart,
     handlePause,
     handleResume,
     handleEnd,
     handleReset,
     startBreak,
-    skipBreak,
+    skipBreakReminder,
   };
 };
