@@ -27,6 +27,7 @@ interface PostSessionDialogProps {
   sessionData: {
     startTime: number;
     endTime: number;
+    totalStudySeconds: number;
     pauseEvents: { pauseAt: number; resumeAt: number | null }[];
   };
 }

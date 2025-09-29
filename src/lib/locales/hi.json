@@ -74,7 +74,7 @@
   "overall_counts": "कुल गणना",
   "most_common_mood": "सबसे आम मूड",
   "not_enough_data": "अपर्याप्त डेटा।",
-  "last_3_days": "पिछले 3 दिन",
+  "last_3_days": " पिछले 3 दिन",
   "no_moods_last_3_days": "पिछले 3 दिनों में कोई मूड लॉग नहीं किया गया।",
   "journaling_streak": "जर्नलिंग स्ट्रीक",
   "reflector_badge_unlocked": "रिफ्लेक्टर बैज अनलॉक!",
@@ -92,5 +92,12 @@
   "copy_text_button": "टेक्स्ट कॉपी करें",
   "take_a_break": "ब्रेक",
   "break_time": "ब्रेक का समय",
-  "end_break": "ब्रेक समाप्त करें"
+  "end_break": "ब्रेक समाप्त करें",
+  "timer_settings": "टाइमर सेटिंग्स",
+  "timer_settings_desc": "अपने अध्ययन और ब्रेक की अवधि कॉन्फ़िगर करें।",
+  "study_duration_minutes": "अध्ययन अवधि: {{minutes}} मिनट",
+  "break_duration_minutes": "ब्रेक अवधि: {{minutes}} मिनट",
+  "save_and_reset": "सहेजें और रीसेट करें",
+  "session_paused": "सत्र रुका ہوا है",
+  "break_paused": "ब्रेक रुका हुआ है"
 }

@@ -7,6 +7,7 @@ const sessionInputSchema = z.object({
   subject: z.string(),
   startTime: z.number(),
   endTime: z.number(),
+  totalStudySeconds: z.number(),
   pauseEvents: z.array(z.object({
     pauseAt: z.number(),
     resumeAt: z.number().nullable(),
@@ -22,19 +23,9 @@ export async function processSession(input: z.infer<typeof sessionInputSchema>) 
     throw new Error("Invalid session input");
   }
 
-  const { startTime, endTime, pauseEvents, focusRating } = validation.data;
-  const grossDurationMs = endTime - startTime;
+  const { focusRating, totalStudySeconds } = validation.data;
   
-  const totalPauseMs = pauseEvents.reduce((acc, event) => {
-    if (event.resumeAt) {
-      return acc + (event.resumeAt - event.pauseAt);
-    }
-    // If session ends while paused, count pause until end time
-    return acc + (endTime - event.pauseAt);
-  }, 0);
-
-  const netDurationMs = grossDurationMs - totalPauseMs;
-  const totalMinutes = Math.max(0, Math.round(netDurationMs / 60000));
+  const totalMinutes = Math.max(0, Math.round(totalStudySeconds / 60));
   
   const moodResult = await detectMoodAndMotivate({ focusRating });
 

@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from 'react';
-import { Play, Pause, StopCircle, Coffee } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Play, Pause, StopCircle, Settings, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { PostSessionDialog } from './post-session-dialog';
@@ -9,47 +9,75 @@ import type { Session } from '@/lib/types';
 import { useTimer } from '@/hooks/use-timer';
 import { useLanguage } from '@/hooks/use-language';
 import { cn } from '@/lib/utils';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter
+} from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import { Slider } from '@/components/ui/slider';
 
 export function Timer() {
   const { t } = useLanguage();
+  const [showDialog, setShowDialog] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
+  const [sessionData, setSessionData] = useState<Omit<Session, 'id' | 'displayTime' | 'totalMinutes'> | null>(null);
+  
+  const [studyMinutes, setStudyMinutes] = useState(25);
+  const [breakMinutes, setBreakMinutes] = useState(5);
+
   const {
     time,
     isActive,
     isPaused,
-    isOnBreak,
-    breakTime,
+    mode,
     handleStart,
     handlePause,
     handleResume,
     handleEnd,
-    handleStartBreak,
-    handleEndBreak,
-  } = useTimer();
-  const [showDialog, setShowDialog] = useState(false);
-  const [sessionData, setSessionData] = useState<Omit<Session, 'id' | 'displayTime' | 'totalMinutes'> | null>(null);
+    handleReset,
+  } = useTimer(studyMinutes, breakMinutes);
+
 
   const onEnd = () => {
     const data = handleEnd();
-    if(data) {
+    if(data && data.totalStudySeconds > 0) {
         setSessionData(data);
         setShowDialog(true);
+    } else {
+        handleReset();
     }
   };
 
   const formatTime = (totalSeconds: number) => {
-    const hours = Math.floor(totalSeconds / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const minutes = Math.floor(totalSeconds / 60);
     const seconds = totalSeconds % 60;
-    return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
   };
 
   const handleDialogClose = () => {
     setShowDialog(false);
     setSessionData(null);
+    handleReset();
   }
   
-  const onBreakEnd = () => {
-    handleEndBreak();
+  const handleSettingsSave = () => {
+    handleReset();
+    setShowSettings(false);
+  }
+
+  const handleStartClick = () => {
+    handleStart();
+  }
+  
+  const timerTitle = () => {
+    if (mode === 'study') {
+      return isPaused ? t('session_paused') : t('study_session');
+    }
+    return isPaused ? t('break_paused') : t('break_time');
   }
 
   return (
@@ -57,36 +85,40 @@ export function Timer() {
       <Card className="w-full max-w-md shadow-2xl">
         <CardContent className="p-8 flex flex-col items-center justify-center gap-8">
           <div className="text-center">
-            <p className={cn("text-lg text-muted-foreground", isOnBreak && "text-accent")}>
-              {isOnBreak ? t('break_time') : t('study_session')}
+            <p className={cn(
+              "text-lg text-muted-foreground",
+              mode === 'break' && "text-accent"
+            )}>
+              {timerTitle()}
             </p>
             <div className={cn(
                 "font-bold text-7xl md:text-8xl tabular-nums tracking-tighter",
-                isOnBreak ? "text-accent" : "text-primary"
+                mode === 'break' ? "text-accent" : "text-primary"
             )}>
-              {formatTime(isOnBreak ? breakTime : time)}
+              {formatTime(time)}
             </div>
           </div>
           <div className="flex w-full justify-center gap-4">
             {!isActive ? (
-              <Button size="lg" className="w-48" onClick={handleStart}>
-                <Play className="mr-2 h-5 w-5" /> {t('start')}
-              </Button>
-            ) : isOnBreak ? (
-                <Button size="lg" variant="outline" className="w-48" onClick={onBreakEnd}>
-                    <Play className="mr-2 h-5 w-5" /> {t('end_break')}
+               <div className="flex items-center gap-2">
+                <Button size="lg" className="w-48" onClick={handleStartClick}>
+                    <Play className="mr-2 h-5 w-5" /> {t('start')}
                 </Button>
+                 <Button size="lg" variant="outline" onClick={() => setShowSettings(true)}>
+                    <Settings />
+                </Button>
+              </div>
             ) : (
               <>
                 <Button size="lg" variant="outline" className="w-32" onClick={isPaused ? handleResume : handlePause}>
                   {isPaused ? <Play className="mr-2 h-5 w-5" /> : <Pause className="mr-2 h-5 w-5" />}
                   {isPaused ? t('resume') : t('pause')}
                 </Button>
-                 <Button size="lg" variant="secondary" className="w-32" onClick={handleStartBreak}>
-                  <Coffee className="mr-2 h-5 w-5" /> {t('take_a_break')}
-                </Button>
                 <Button size="lg" variant="destructive" className="w-32" onClick={onEnd}>
                   <StopCircle className="mr-2 h-5 w-5" /> {t('end')}
+                </Button>
+                 <Button size="lg" variant="secondary" onClick={handleReset}>
+                  <RotateCcw />
                 </Button>
               </>
             )}
@@ -101,6 +133,39 @@ export function Timer() {
             sessionData={sessionData}
         />
       )}
+      <Dialog open={showSettings} onOpenChange={setShowSettings}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t('timer_settings')}</DialogTitle>
+            <DialogDescription>{t('timer_settings_desc')}</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-6 py-4">
+            <div className="space-y-2">
+              <Label>{t('study_duration_minutes', { minutes: studyMinutes })}</Label>
+              <Slider
+                value={[studyMinutes]}
+                onValueChange={(value) => setStudyMinutes(value[0])}
+                min={5}
+                max={120}
+                step={5}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label>{t('break_duration_minutes', { minutes: breakMinutes })}</Label>
+              <Slider
+                value={[breakMinutes]}
+                onValueChange={(value) => setBreakMinutes(value[0])}
+                min={1}
+                max={30}
+                step={1}
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button onClick={handleSettingsSave}>{t('save_and_reset')}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }
