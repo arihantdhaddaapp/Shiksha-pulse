@@ -23,7 +23,7 @@ import { Slider } from '@/components/ui/slider';
 export function Timer() {
   const { t } = useLanguage();
   const [showDialog, setShowDialog] = useState(false);
-  const [showSettings, setShowSettings] = useState(false);
+  const [showSettings, setShowSettings] = useState(true);
   const [sessionData, setSessionData] = useState<Omit<Session, 'id' | 'displayTime' | 'totalMinutes'> | null>(null);
   
   const [studyMinutes, setStudyMinutes] = useState(25);
