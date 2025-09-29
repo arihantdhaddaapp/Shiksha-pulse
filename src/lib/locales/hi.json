@@ -90,7 +90,7 @@
   "copied_to_clipboard_desc": "आपकी स्ट्रीक का विवरण कॉपी कर लिया गया है।",
   "share_streak_button": "स्ट्रीक साझा करें",
   "copy_text_button": "टेक्स्ट कॉपी करें",
-  "take_a_break": "ब्रेक",
+  "take_a_break": "एक ब्रेक लें!",
   "break_time": "ब्रेक का समय",
   "end_break": "ब्रेक समाप्त करें",
   "timer_settings": "टाइमर सेटिंग्स",
@@ -101,5 +101,8 @@
   "break_duration": "ब्रेक अवधि (मिनट)",
   "save_and_reset": "सहेजें और रीसेट करें",
   "session_paused": "सत्र रुका हुआ है",
-  "break_paused": "ब्रेक रुका हुआ है"
+  "break_paused": "ब्रेक रुका हुआ है",
+  "start_your_break_desc": "आपने यह कमाया है! क्या आप अपना ब्रेक शुरू करने के लिए तैयार हैं?",
+  "start_break": "ब्रेक शुरू करें",
+  "skip_break_and_end": "छोड़ें और सत्र समाप्त करें"
 }

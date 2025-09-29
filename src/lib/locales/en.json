@@ -90,7 +90,7 @@
   "copied_to_clipboard_desc": "Your streak details have been copied.",
   "share_streak_button": "Share Streak",
   "copy_text_button": "Copy Text",
-  "take_a_break": "Break",
+  "take_a_break": "Take a break!",
   "break_time": "Break Time",
   "end_break": "End Break",
   "timer_settings": "Timer Settings",
@@ -101,5 +101,8 @@
   "break_duration": "Break Duration (minutes)",
   "save_and_reset": "Save and Reset",
   "session_paused": "Session Paused",
-  "break_paused": "Break Paused"
+  "break_paused": "Break Paused",
+  "start_your_break_desc": "You've earned it! Ready to start your break?",
+  "start_break": "Start Break",
+  "skip_break_and_end": "Skip & End Session"
 }

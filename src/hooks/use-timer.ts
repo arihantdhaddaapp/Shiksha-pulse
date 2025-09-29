@@ -1,12 +1,18 @@
 "use client";
 
 import { useState, useRef, useCallback, useEffect } from 'react';
+import type { Session } from '@/lib/types';
 
-export const useTimer = (studyDurationMinutes: number, breakDurationMinutes: number) => {
+export const useTimer = (
+  studyDurationMinutes: number, 
+  breakDurationMinutes: number,
+  onSessionEnd: (data: Omit<Session, 'id' | 'displayTime' | 'totalMinutes'>) => void
+) => {
   const [mode, setMode] = useState<'study' | 'break'>('study');
   const [time, setTime] = useState(studyDurationMinutes * 60);
   const [isActive, setIsActive] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
+  const [isBreakPending, setIsBreakPending] = useState(false);
 
   const countRef = useRef<NodeJS.Timeout | null>(null);
   const startTimeRef = useRef(0);
@@ -29,6 +35,7 @@ export const useTimer = (studyDurationMinutes: number, breakDurationMinutes: num
     startTimeRef.current = Date.now();
     totalStudySecondsRef.current = 0;
     cycleCountRef.current = 0;
+    setIsBreakPending(false);
 
     countRef.current = setInterval(() => {
       setTime(prev => prev - 1);
@@ -51,6 +58,7 @@ export const useTimer = (studyDurationMinutes: number, breakDurationMinutes: num
     if (countRef.current) clearInterval(countRef.current);
     setIsActive(false);
     setIsPaused(false);
+    setIsBreakPending(false);
     setMode('study');
     setTime(studyDurationMinutes * 60);
     totalStudySecondsRef.current = 0;
@@ -69,25 +77,34 @@ export const useTimer = (studyDurationMinutes: number, breakDurationMinutes: num
     const sessionData = {
         startTime: startTimeRef.current,
         endTime: Date.now(),
-        // Pause events are more complex with this model, so we simplify for now
-        // A full implementation would require tracking pauses within each study/break cycle.
         pauseEvents: [], 
         totalStudySeconds: totalStudySecondsRef.current,
     };
     
+    onSessionEnd(sessionData);
     handleReset();
+  }, [mode, isActive, time, studyDurationMinutes, handleReset, onSessionEnd]);
 
-    return sessionData;
-  }, [mode, isActive, time, studyDurationMinutes, handleReset]);
+  const startBreak = () => {
+    setIsBreakPending(false);
+    setMode('break');
+    setTime(breakDurationMinutes * 60);
+    // Timer is already running, no need to start a new interval
+  };
+
+  const skipBreak = () => {
+    setIsBreakPending(false);
+    handleEnd();
+  }
 
   useEffect(() => {
     if (time <= 0 && isActive) {
       if (mode === 'study') {
+        if (countRef.current) clearInterval(countRef.current);
         totalStudySecondsRef.current += studyDurationMinutes * 60;
         cycleCountRef.current++;
-        setMode('break');
-        setTime(breakDurationMinutes * 60);
-        // Add a notification or sound here if desired
+        setIsBreakPending(true);
+        setIsPaused(true);
       } else { // mode === 'break'
         setMode('study');
         setTime(studyDurationMinutes * 60);
@@ -108,10 +125,13 @@ export const useTimer = (studyDurationMinutes: number, breakDurationMinutes: num
     isActive,
     isPaused,
     mode,
+    isBreakPending,
     handleStart,
     handlePause,
     handleResume,
     handleEnd,
     handleReset,
+    startBreak,
+    skipBreak,
   };
 };

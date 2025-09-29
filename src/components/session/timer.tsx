@@ -29,27 +29,33 @@ export function Timer() {
   const [studyMinutes, setStudyMinutes] = useState(25);
   const [breakMinutes, setBreakMinutes] = useState(5);
 
-  const {
-    time,
-    isActive,
-    isPaused,
-    mode,
-    handleStart,
-    handlePause,
-    handleResume,
-    handleEnd,
-    handleReset,
-  } = useTimer(studyMinutes, breakMinutes);
-
-
-  const onEnd = () => {
-    const data = handleEnd();
+  const onSessionEnd = (data: Omit<Session, 'id' | 'displayTime' | 'totalMinutes'>) => {
     if(data && data.totalStudySeconds > 0) {
         setSessionData(data);
         setShowDialog(true);
     } else {
         handleReset();
     }
+  };
+
+  const {
+    time,
+    isActive,
+    isPaused,
+    mode,
+    isBreakPending,
+    handleStart,
+    handlePause,
+    handleResume,
+    handleEnd,
+    handleReset,
+    startBreak,
+    skipBreak,
+  } = useTimer(studyMinutes, breakMinutes, onSessionEnd);
+
+
+  const onEnd = () => {
+    handleEnd();
   };
 
   const formatTime = (totalSeconds: number) => {
@@ -74,6 +80,9 @@ export function Timer() {
   }
   
   const timerTitle = () => {
+    if (isBreakPending) {
+        return t('take_a_break');
+    }
     if (mode === 'study') {
       return isPaused ? t('session_paused') : t('study_session');
     }
@@ -110,14 +119,14 @@ export function Timer() {
               </div>
             ) : (
               <>
-                <Button size="lg" variant="outline" className="w-32" onClick={isPaused ? handleResume : handlePause}>
+                <Button size="lg" variant="outline" className="w-32" onClick={isPaused ? handleResume : handlePause} disabled={isBreakPending}>
                   {isPaused ? <Play className="mr-2 h-5 w-5" /> : <Pause className="mr-2 h-5 w-5" />}
                   {isPaused ? t('resume') : t('pause')}
                 </Button>
-                <Button size="lg" variant="destructive" className="w-32" onClick={onEnd}>
+                <Button size="lg" variant="destructive" className="w-32" onClick={onEnd} disabled={isBreakPending}>
                   <StopCircle className="mr-2 h-5 w-5" /> {t('end')}
                 </Button>
-                 <Button size="lg" variant="secondary" onClick={handleReset}>
+                 <Button size="lg" variant="secondary" onClick={handleReset} disabled={isBreakPending}>
                   <RotateCcw />
                 </Button>
               </>
@@ -166,6 +175,20 @@ export function Timer() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <Dialog open={isBreakPending}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t('break_time')}</DialogTitle>
+            <DialogDescription>{t('start_your_break_desc')}</DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="sm:justify-center gap-2">
+            <Button onClick={() => startBreak()}>{t('start_break')}</Button>
+            <Button variant="outline" onClick={() => skipBreak()}>{t('skip_break_and_end')}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
     </>
   );
 }
