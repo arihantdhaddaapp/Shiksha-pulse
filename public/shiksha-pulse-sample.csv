@@ -1,0 +1,9 @@
+sessionId,subject,startTime,endTime,totalMinutes,focusRating,userMood,learningNote
+1,Mathematics,2023-10-26T09:00:00Z,2023-10-26T09:25:00Z,25,4,😊,"Practiced quadratic equations and factorization."
+2,History,2023-10-26T11:00:00Z,2023-10-26T11:45:00Z,45,5,🤩,"Read about the Indus Valley Civilization."
+3,Science,2023-10-27T10:00:00Z,2023-10-27T10:30:00Z,30,3,😐,"Reviewed the basics of cellular biology."
+4,Mathematics,2023-10-27T14:00:00Z,2023-10-27T14:50:00Z,50,5,😊,"Solved calculus problems. Feeling confident."
+5,English,2023-10-28T09:30:00Z,2023-10-28T10:00:00Z,30,2,😟,"Struggled with grammar rules for conditional sentences."
+6,Science,2023-10-28T15:00:00Z,2023-10-28T16:00:00Z,60,4,😊,"Conducted a virtual experiment on photosynthesis."
+7,History,2023-10-29T11:00:00Z,2023-10-29T11:40:00Z,40,3,😐,"Made notes on the Mughal Empire."
+8,English,2023-10-30T16:00:00Z,2023-10-30T16:45:00Z,45,5,🤩,"Wrote a short essay and it came out well."
